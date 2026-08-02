@@ -5,186 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>電商神助手 | AI 自動化工作流建置</title>
 <meta name="description" content="9年電商實戰資歷、2022蝦皮金選賣家。專精企業AI自動化工作流建置：Notion x Claude 智慧預約系統、LINE OA優化、微型工具開發與AI實戰教學。台中在地服務。">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Big+Shoulders+Display:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=Zhi+Mang+Xing&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
 :root{
-  --paper:#F4EFE2;
-  --paper2:#EDE6D3;
-  --grid:#DDD3B8;
-  --ink:#202A33;
-  --ink-soft:#5B6570;
-  --blue:#2C5C86;
-  --blue-deep:#16324C;
-  --red:#B23E28;
+  --bg-deep:#080D18;
+  --bg-panel:#11192B;
+  --bg-panel-hi:#161F35;
+  --gold:#C9A24B;
+  --gold-bright:#EACB7C;
+  --line:#4FD1C5;
+  --ink:#F1ECE0;
+  --ink-muted:#8B92A8;
+  --hair:rgba(201,162,75,0.16);
 }
 *{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
 body{
-  margin:0;
-  background:var(--paper);
+  background:var(--bg-deep);
   color:var(--ink);
-  font-family:'Noto Sans TC',sans-serif;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size:34px 34px;
+  font-family:'Noto Sans TC', sans-serif;
+  scroll-behavior:smooth;
 }
-.font-eng{font-family:'Big Shoulders Display',sans-serif;}
-.font-mono{font-family:'IBM Plex Mono',monospace;}
-.font-hand{font-family:'Zhi Mang Xing',cursive;}
+.font-display{ font-family:'Noto Serif TC', serif; }
+.font-mono{ font-family:'IBM Plex Mono', monospace; }
+.font-num{ font-family:'Space Grotesk', sans-serif; }
 
-.blue{color:var(--blue);}
-.red{color:var(--red);}
-.ink-soft{color:var(--ink-soft);}
-
-.sheet{
-  background:var(--paper);
-  border:1.5px solid var(--ink);
-  position:relative;
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:.72rem;
+  letter-spacing:.18em;
+  color:var(--gold);
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
 }
-.sheet::before{
+.eyebrow::before{
   content:'';
-  position:absolute; inset:6px;
-  border:1px solid var(--ink);
-  opacity:.35;
-  pointer-events:none;
+  width:6px;height:6px;border-radius:2px;
+  background:var(--gold);
+  box-shadow:0 0 8px var(--gold);
 }
 
-.part-tag{
-  font-family:'IBM Plex Mono',monospace;
-  font-size:.72rem;
-  letter-spacing:.05em;
-  color:var(--blue);
-  border:1px solid var(--blue);
-  border-radius:2px;
-  padding:.1rem .5rem;
-  display:inline-block;
+.panel{
+  background:var(--bg-panel);
+  border:1px solid var(--hair);
+  border-radius:14px;
+}
+.panel:hover{ border-color:rgba(201,162,75,0.4); }
+.hair-divider{
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--hair) 20%, var(--hair) 80%, transparent);
+}
+.gold-text{ color:var(--gold); }
+.gold-grad{
+  background:linear-gradient(90deg,var(--gold-bright),var(--gold));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
 }
 
-.stamp{
-  display:inline-flex; align-items:center; gap:.6rem;
-  font-family:'Big Shoulders Display',sans-serif;
-  font-weight:900;
-  color:#fff;
-  background:var(--red);
-  padding:1rem 2.2rem;
+.btn-primary{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--gold);
+  color:#12100A;
+  font-weight:700;
+  padding:.9rem 2rem;
   border-radius:999px;
-  transform:rotate(-3deg);
-  box-shadow:0 6px 0 rgba(0,0,0,.15);
-  transition:transform .2s ease;
-  border:2px dashed rgba(255,255,255,.55);
-  letter-spacing:.04em;
-  font-size:1.15rem;
+  transition:all .25s ease;
+  box-shadow:0 0 0 rgba(201,162,75,0);
 }
-.stamp:hover{ transform:rotate(-3deg) scale(1.04); }
-
-.btn-outline{
-  font-family:'IBM Plex Mono',monospace;
-  border:1.5px solid var(--ink);
-  padding:.85rem 1.8rem;
-  border-radius:2px;
-  transition:all .2s ease;
+.btn-primary:hover{ background:var(--gold-bright); box-shadow:0 8px 30px -6px rgba(201,162,75,.5); transform:translateY(-2px); }
+.btn-ghost{
+  border:1px solid var(--hair);
   color:var(--ink);
-  font-size:.85rem;
-  letter-spacing:.03em;
+  padding:.9rem 2rem;
+  border-radius:999px;
+  transition:all .25s ease;
 }
-.btn-outline:hover{ background:var(--ink); color:var(--paper); }
+.btn-ghost:hover{ border-color:var(--gold); color:var(--gold-bright); }
 
-.leader{ stroke:var(--blue); stroke-width:1.4; fill:none; stroke-dasharray:3 4; }
-.diagram-box{
-  border:1.4px solid var(--blue);
-  background:rgba(44,92,134,0.04);
-  border-radius:3px;
-}
-.num-badge{
-  width:26px;height:26px;border-radius:50%;
-  border:1.4px solid var(--blue);
-  color:var(--blue);
-  font-family:'IBM Plex Mono',monospace;
-  font-size:.72rem;
-  display:flex; align-items:center; justify-content:center;
-  background:var(--paper);
-}
-
-.divider{
-  border-top:1.4px dashed var(--ink);
-  opacity:.4;
-}
-
-.reveal{ opacity:0; transform:translateY(20px); transition:all .6s ease; }
+/* reveal on scroll */
+.reveal{ opacity:0; transform:translateY(24px); transition:all .7s cubic-bezier(.2,.7,.2,1); }
 .reveal.active{ opacity:1; transform:translateY(0); }
 
-#navbar{ background:rgba(244,239,226,.92); backdrop-filter:blur(6px); border-bottom:1.5px solid var(--ink); }
+/* nav */
+#navbar{ background:rgba(8,13,24,0.82); backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:border-color .3s; }
+#navbar.scrolled{ border-bottom:1px solid var(--hair); }
 
-.catalog-row{ border-bottom:1px dashed var(--grid); }
-.catalog-row:last-child{ border-bottom:none; }
+/* flow diagram signature */
+.flow-wrap{ position:relative; }
+.node{
+  background:var(--bg-panel-hi);
+  border:1px solid var(--hair);
+  border-radius:12px;
+  padding:.85rem 1.1rem;
+}
+.node .dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--line);
+  box-shadow:0 0 10px var(--line);
+}
+.flow-line{ stroke:var(--hair); stroke-width:2; fill:none; }
+.flow-line-anim{
+  stroke:var(--line);
+  stroke-width:2;
+  fill:none;
+  stroke-dasharray:6 10;
+  animation:dash 2.2s linear infinite;
+  opacity:.9;
+}
+@keyframes dash{ to{ stroke-dashoffset:-64; } }
+.pulse-dot{
+  animation:pulseTravel 3.4s ease-in-out infinite;
+}
+@keyframes pulseTravel{
+  0%{ opacity:0; }
+  8%{ opacity:1; }
+  92%{ opacity:1; }
+  100%{ opacity:0; }
+}
 
-/* 案例卷宗頁籤 */
-.folder-tab{
+.tag-mono{
   font-family:'IBM Plex Mono',monospace;
-  font-size:.78rem;
-  padding:.7rem 1.2rem .6rem;
-  border:1.4px solid var(--ink);
-  border-bottom:none;
-  background:var(--paper2);
-  color:var(--ink-soft);
-  border-radius:6px 6px 0 0;
-  cursor:pointer;
-  transition:all .2s ease;
-  position:relative;
-  top:2px;
-}
-.folder-tab.active{
-  background:var(--paper);
-  color:var(--ink);
-  font-weight:700;
-  top:0;
-  box-shadow:0 -2px 0 var(--red) inset;
-}
-.folder-tab:hover:not(.active){ color:var(--ink); }
-
-.case-card{
-  border:1.4px solid var(--ink);
-  background:var(--paper);
-  padding:1.5rem;
-  display:none;
-}
-.case-card.show{ display:flex; }
-.case-status{
-  font-family:'IBM Plex Mono',monospace;
-  font-size:.62rem;
+  font-size:.68rem;
+  letter-spacing:.08em;
+  color:var(--ink-muted);
+  border:1px solid var(--hair);
+  border-radius:6px;
   padding:.15rem .5rem;
-  border-radius:2px;
-  letter-spacing:.03em;
-}
-.case-status.public{ background:rgba(44,92,134,0.1); color:var(--blue); border:1px solid var(--blue); }
-.case-status.private{ background:rgba(91,101,112,0.1); color:var(--ink-soft); border:1px solid var(--ink-soft); }
-
-.certificate{
-  border:1.5px solid var(--ink);
-  position:relative;
-  background:var(--paper);
-}
-.certificate::after{
-  content:'';
-  position:absolute; top:10px; right:10px; bottom:10px; left:10px;
-  border:1px dashed var(--blue);
-  pointer-events:none;
-}
-.seal{
-  width:56px;height:56px;border-radius:50%;
-  border:2px solid var(--red);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'IBM Plex Mono',monospace;
-  color:var(--red);
-  font-size:.6rem; text-align:center; line-height:1.1;
-  transform:rotate(-8deg);
 }
 
-::selection{ background:var(--blue); color:#fff; }
+.status-live{
+  display:inline-flex; align-items:center; gap:.4rem;
+  font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--line);
+}
+.status-live .dot{ width:6px;height:6px;border-radius:50%; background:var(--line); box-shadow:0 0 8px var(--line); animation:blink 1.6s ease-in-out infinite; }
+@keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:.35;} }
+
+::selection{ background:var(--gold); color:#12100A; }
 </style>
 </head>
 <body class="antialiased">
@@ -194,478 +152,419 @@ body{
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex justify-between items-center h-20">
       <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <div class="w-10 h-10 rounded-full border-2 flex items-center justify-center font-eng font-black text-lg" style="border-color:var(--ink)">神</div>
-        <div>
-          <div class="font-bold text-lg leading-none">電商神助手</div>
-          <div class="font-mono text-[10px] ink-soft tracking-widest">DIGITAL WORKSHOP</div>
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,var(--gold-bright),var(--gold));">
+          <i class="fa-solid fa-diagram-project text-[#12100A]"></i>
         </div>
+        <span class="font-display font-bold text-xl tracking-wide">電商神助手</span>
       </div>
-      <div class="hidden md:flex items-center gap-8 font-mono text-xs tracking-wide ink-soft">
-        <a href="#about" class="hover:text-[var(--ink)] transition">履歷 / RESUME</a>
-        <a href="#services" class="hover:text-[var(--ink)] transition">服務 / SERVICES</a>
-        <a href="#automation" class="hover:text-[var(--ink)] transition">案例 / CASE</a>
-        <a href="#portfolio" class="hover:text-[var(--ink)] transition">案例 / CASE FILES</a>
-        <a href="#teaching" class="hover:text-[var(--ink)] transition">課程 / TRAINING</a>
+      <div class="hidden md:flex items-center gap-8 font-mono text-sm tracking-wide" style="color:var(--ink-muted);">
+        <a href="#about" class="hover:text-white transition">RESUME</a>
+        <a href="#services" class="hover:text-white transition">SERVICES</a>
+        <a href="#automation" class="hover:text-white transition">AUTOMATION</a>
+        <a href="#portfolio" class="hover:text-white transition">WORKS</a>
+        <a href="#teaching" class="hover:text-white transition">TRAINING</a>
       </div>
-      <a href="#contact" class="hidden md:inline-block btn-outline">商務洽談</a>
+      <a href="#contact" class="hidden md:inline-block btn-primary text-sm">商務洽談</a>
     </div>
   </div>
 </nav>
 
-<!-- 英雄區：專利封面 -->
-<section class="pt-40 pb-24 relative">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+<!-- 英雄區 -->
+<section class="pt-40 pb-24 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.05]" style="background-image:radial-gradient(var(--gold) 1px, transparent 1px); background-size:26px 26px;"></div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
     <div class="grid lg:grid-cols-2 gap-16 items-center">
       <div class="reveal active">
-        <div class="font-mono text-xs tracking-[0.2em] blue mb-4">NO. TW-AI-2026 · BNI 豐華鑽石分會會員</div>
-        <h1 class="font-black text-5xl md:text-6xl leading-[1.2] mb-6">
-          把流程拆開來看，<br>
-          再<span class="relative inline-block">組回一台<svg class="absolute left-0 -bottom-2 w-full" height="10" viewBox="0 0 200 10" preserveAspectRatio="none"><path d="M0,6 Q50,0 100,6 T200,6" stroke="var(--red)" stroke-width="2.5" fill="none"/></svg></span>自動化機器。
+        <div class="eyebrow mb-6">BNI 豐華鑽石分會・台中在地服務</div>
+        <h1 class="font-display font-black text-5xl md:text-6xl leading-[1.15] mb-6">
+          把重複的事，<br>交給<span class="gold-grad">系統</span>去做。
         </h1>
-        <p class="text-lg leading-relaxed mb-10 ink-soft">
+        <p class="text-lg leading-relaxed mb-10" style="color:var(--ink-muted);">
           9 年電商實戰資歷，蝦皮 2022 金選賣家。<br class="hidden md:block">
-          現在把這套拆解問題、重組流程的能力，用在企業的 AI 自動化建置上——<br class="hidden md:block">
-          客戶預約、工單建立、行事曆排程，畫成一張圖，就變成一套系統。
+          現在專注於把這套實戰經驗，變成企業用得上的 AI 自動化工作流——<br class="hidden md:block">
+          從客戶預約、工單建立到行事曆排程，一套系統全部接手。
         </p>
-        <div class="flex flex-wrap items-center gap-6">
-          <a href="#automation" class="stamp">實測案例 已核可</a>
-          <a href="#services" class="btn-outline">查看服務項目</a>
+        <div class="flex flex-wrap gap-4 mb-12">
+          <a href="#automation" class="btn-primary">看實際運作案例</a>
+          <a href="#services" class="btn-ghost">探索服務項目</a>
+        </div>
+        <div class="flex flex-wrap gap-8 font-mono text-sm">
+          <div><span class="font-num text-2xl font-bold gold-text">9</span> <span style="color:var(--ink-muted)">年電商實戰</span></div>
+          <div><span class="font-num text-2xl font-bold gold-text">2022</span> <span style="color:var(--ink-muted)">蝦皮金選賣家</span></div>
+          <div><span class="font-num text-2xl font-bold gold-text">24hr</span> <span style="color:var(--ink-muted)">自動化運作</span></div>
         </div>
       </div>
 
-      <!-- 簽名視覺：專利式爆炸圖 -->
-      <div class="reveal certificate p-7 md:p-9">
-        <div class="flex items-center justify-between mb-6 font-mono text-xs ink-soft">
-          <span>FIG. 1 — 智慧預約自動化裝置</span>
-          <span class="blue">SCALE 1:1</span>
+      <!-- 簽名視覺：自動化流程節點圖 -->
+      <div class="reveal flow-wrap">
+        <div class="panel p-6 md:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <span class="tag-mono">WORKFLOW / LIVE DEMO</span>
+            <span class="status-live"><span class="dot"></span>ONLINE</span>
+          </div>
+          <svg viewBox="0 0 340 300" class="w-full h-auto mb-2">
+            <path class="flow-line" d="M60,40 L60,120"/>
+            <path class="flow-line-anim" d="M60,40 L60,120"/>
+            <path class="flow-line" d="M60,120 L280,120"/>
+            <path class="flow-line-anim" d="M60,120 L280,120"/>
+            <path class="flow-line" d="M280,120 L280,200"/>
+            <path class="flow-line-anim" d="M280,120 L280,200"/>
+            <path class="flow-line" d="M280,200 L100,200 L100,260"/>
+            <path class="flow-line-anim" d="M280,200 L100,200 L100,260"/>
+            <circle r="4" fill="var(--line)" class="pulse-dot">
+              <animateMotion dur="3.4s" repeatCount="indefinite"
+                path="M60,40 L60,120 L280,120 L280,200 L100,200 L100,260"/>
+            </circle>
+          </svg>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="node"><div class="flex items-center gap-2"><span class="dot"></span><span class="text-sm font-medium">客戶自助填單</span></div></div>
+            <div class="node"><div class="flex items-center gap-2"><span class="dot"></span><span class="text-sm font-medium">AI 判讀資料</span></div></div>
+            <div class="node"><div class="flex items-center gap-2"><span class="dot"></span><span class="text-sm font-medium">Notion 自動建檔</span></div></div>
+            <div class="node"><div class="flex items-center gap-2"><span class="dot"></span><span class="text-sm font-medium">Calendar 自動排程</span></div></div>
+          </div>
+          <p class="mt-5 text-xs font-mono" style="color:var(--ink-muted)">// 此流程已於自家店面「迪特軍EV」正式運作中</p>
         </div>
-        <svg viewBox="0 0 360 260" class="w-full h-auto">
-          <path class="leader" d="M70,40 L70,90"/>
-          <path class="leader" d="M70,90 L290,90"/>
-          <path class="leader" d="M290,90 L290,150"/>
-          <path class="leader" d="M290,150 L150,150 L150,200"/>
-          <foreignObject x="20" y="8" width="140" height="42">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="diagram-box flex items-center gap-2 px-3 h-full text-xs font-medium">
-              <span class="num-badge">01</span>客戶自助填單
-            </div>
-          </foreignObject>
-          <foreignObject x="220" y="66" width="140" height="42">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="diagram-box flex items-center gap-2 px-3 h-full text-xs font-medium">
-              <span class="num-badge">02</span>AI 判讀寫入
-            </div>
-          </foreignObject>
-          <foreignObject x="220" y="126" width="140" height="42">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="diagram-box flex items-center gap-2 px-3 h-full text-xs font-medium">
-              <span class="num-badge">03</span>Notion 建檔
-            </div>
-          </foreignObject>
-          <foreignObject x="80" y="176" width="140" height="42">
-            <div xmlns="http://www.w3.org/1999/xhtml" class="diagram-box flex items-center gap-2 px-3 h-full text-xs font-medium">
-              <span class="num-badge">04</span>Calendar 排程
-            </div>
-          </foreignObject>
-        </svg>
-        <p class="font-hand text-xl red mt-2 text-right">→ 全自動，不用再手動抄了！</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="divider"></div></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="hair-divider"></div></div>
 
-<!-- 核心資歷：證書式 -->
+<!-- 核心資歷 -->
 <section id="about" class="py-24">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="mb-14 reveal">
-      <div class="font-mono text-xs tracking-[0.2em] blue mb-2">CORE COMPETENCE — 資歷憑證</div>
-      <h2 class="font-black text-3xl md:text-4xl">核心定位與權威資歷</h2>
+      <div class="eyebrow mb-3">CORE COMPETENCE</div>
+      <h2 class="font-display font-bold text-3xl md:text-4xl">核心定位與權威資歷</h2>
     </div>
     <div class="grid md:grid-cols-3 gap-6">
-      <div class="certificate p-8 reveal">
-        <div class="flex justify-between items-start mb-6">
-          <span class="part-tag">CERT. 01</span>
-          <div class="seal">9年<br>實戰</div>
-        </div>
-        <h4 class="font-bold text-xl mb-3">9年深厚電商實戰</h4>
-        <p class="ink-soft leading-relaxed text-sm">從一線營運到策略規劃的全方位經驗，深知市場痛點與營運細節，能提供最接地氣的解決方案。</p>
+      <div class="panel p-8 reveal">
+        <div class="tag-mono inline-block mb-6">[ 實戰 ]</div>
+        <h4 class="font-display font-bold text-xl mb-3">9年深厚電商實戰</h4>
+        <p style="color:var(--ink-muted)" class="leading-relaxed">從一線營運到策略規劃的全方位經驗，深知市場痛點與營運細節，能提供最接地氣的解決方案。</p>
       </div>
-      <div class="certificate p-8 reveal" style="transition-delay:100ms">
-        <div class="flex justify-between items-start mb-6">
-          <span class="part-tag">CERT. 02</span>
-          <div class="seal">金選<br>2022</div>
-        </div>
-        <h4 class="font-bold text-xl mb-3">2022 蝦皮金選賣家</h4>
-        <p class="ink-soft leading-relaxed text-sm">具備千萬級營收的實戰操盤能力，不僅懂工具，更懂如何利用工具創造高額營收與轉單率。</p>
+      <div class="panel p-8 reveal" style="transition-delay:100ms">
+        <div class="tag-mono inline-block mb-6">[ 業績 ]</div>
+        <h4 class="font-display font-bold text-xl mb-3">2022 蝦皮金選賣家</h4>
+        <p style="color:var(--ink-muted)" class="leading-relaxed">具備千萬級營收的實戰操盤能力，不僅懂工具，更懂如何利用工具創造高額營收與轉單率。</p>
       </div>
-      <div class="certificate p-8 reveal" style="transition-delay:200ms">
-        <div class="flex justify-between items-start mb-6">
-          <span class="part-tag">CERT. 03</span>
-          <div class="seal">直播<br>合作</div>
-        </div>
-        <h4 class="font-bold text-xl mb-3">官方直播合作經驗</h4>
-        <p class="ink-soft leading-relaxed text-sm">具備蝦皮官方合作直播經驗，熟悉流量變現機制與鏡頭前的精準銷售語言，引爆轉單動能。</p>
+      <div class="panel p-8 reveal" style="transition-delay:200ms">
+        <div class="tag-mono inline-block mb-6">[ 曝光 ]</div>
+        <h4 class="font-display font-bold text-xl mb-3">官方直播合作經驗</h4>
+        <p style="color:var(--ink-muted)" class="leading-relaxed">具備蝦皮官方合作直播經驗，熟悉流量變現機制與鏡頭前的精準銷售語言，引爆轉單動能。</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="divider"></div></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="hair-divider"></div></div>
 
-<!-- 專業領域：零件型錄式清單 -->
+<!-- 專業領域 -->
 <section id="services" class="py-24">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="mb-14 reveal">
-      <div class="font-mono text-xs tracking-[0.2em] blue mb-2">SPEC SHEET — 服務規格表</div>
-      <h2 class="font-black text-3xl md:text-4xl mb-4">AI 數位流程建置與系統落地</h2>
-      <p class="ink-soft max-w-2xl">打破傳統人力限制，透過自動化工具與 AI 技術，打造 24 小時不間斷的業務開發與客服營運系統。</p>
+      <div class="eyebrow mb-3">PROFESSIONAL SERVICES</div>
+      <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">AI 數位流程建置與系統落地</h2>
+      <p style="color:var(--ink-muted)" class="max-w-2xl">打破傳統人力限制，透過自動化工具與 AI 技術，打造 24 小時不間斷的業務開發與客服營運系統。</p>
     </div>
 
-    <div class="sheet p-2 reveal">
-      <div class="p-6 md:p-8">
-        <div class="grid grid-cols-12 font-mono text-[11px] ink-soft tracking-wider pb-4 border-b" style="border-color:var(--ink)">
-          <div class="col-span-2">PART NO.</div>
-          <div class="col-span-4">項目</div>
-          <div class="col-span-6">說明</div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 服務項目 -->
+      <div class="panel p-7 reveal">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-brain"></i></div>
+          <span class="tag-mono">ADVISORY</span>
         </div>
+        <h4 class="font-bold text-lg mb-2">企業 AI 輔導顧問</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">協助企業導入專屬 AI 工作流，解決傳統產業缺工與內部作業效率低落的痛點。</p>
+      </div>
 
-        <div class="grid grid-cols-12 catalog-row py-5 items-center">
-          <div class="col-span-2 part-tag w-fit">P-001</div>
-          <div class="col-span-4 font-bold flex items-center gap-2"><i class="fa-solid fa-brain blue"></i>企業 AI 輔導顧問</div>
-          <div class="col-span-6 text-sm ink-soft">協助企業導入專屬 AI 工作流，解決缺工與內部效率痛點。</div>
+      <div class="panel p-7 reveal" style="transition-delay:60ms">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-robot"></i></div>
+          <span class="tag-mono">TOOL</span>
         </div>
-        <div class="grid grid-cols-12 catalog-row py-5 items-center">
-          <div class="col-span-2 part-tag w-fit">P-002</div>
-          <div class="col-span-4 font-bold flex items-center gap-2"><i class="fa-solid fa-robot blue"></i>AI 業務微型工具</div>
-          <div class="col-span-6 text-sm ink-soft">量身打造自動化微型工具，讓業務開發與客戶經營更高效。</div>
+        <h4 class="font-bold text-lg mb-2">AI 業務微型工具</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">量身打造自動化微型工具，讓業務開發、名單整理與客戶經營變得更輕鬆、更高效。</p>
+      </div>
+
+      <div class="panel p-7 reveal" style="transition-delay:120ms">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-store"></i></div>
+          <span class="tag-mono">ADVISORY</span>
         </div>
-        <div class="grid grid-cols-12 catalog-row py-5 items-center">
-          <div class="col-span-2 part-tag w-fit">P-003</div>
-          <div class="col-span-4 font-bold flex items-center gap-2"><i class="fa-solid fa-store blue"></i>電商營運工具建置</div>
-          <div class="col-span-6 text-sm ink-soft">系統化優化賣場日常營運流程，含全通路佈局與動線優化。</div>
+        <h4 class="font-bold text-lg mb-2">電商營運工具建置</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">結合 9 年實戰經驗，系統化優化賣場日常營運流程，含全通路佈局與視覺動線優化。</p>
+      </div>
+
+      <div class="panel p-7 reveal">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-brands fa-line"></i></div>
+          <span class="tag-mono">TOOL</span>
         </div>
-        <div class="grid grid-cols-12 catalog-row py-5 items-center">
-          <div class="col-span-2 part-tag w-fit">P-004</div>
-          <div class="col-span-4 font-bold flex items-center gap-2"><i class="fa-brands fa-line blue"></i>LINE OA 優化建置</div>
-          <div class="col-span-6 text-sm ink-soft">打造高轉換自動化客服與私域流量池，陌生流量變忠誠鐵粉。</div>
+        <h4 class="font-bold text-lg mb-2">LINE OA 優化建置</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">打造高轉換的自動化客服與精準行銷私域流量池，將陌生流量轉換為忠誠鐵粉。</p>
+      </div>
+
+      <div class="panel p-7 reveal" style="transition-delay:60ms">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-laptop-code"></i></div>
+          <span class="tag-mono">BUILD</span>
         </div>
-        <div class="grid grid-cols-12 catalog-row py-5 items-center">
-          <div class="col-span-2 part-tag w-fit">P-005</div>
-          <div class="col-span-4 font-bold flex items-center gap-2"><i class="fa-solid fa-laptop-code blue"></i>一頁式活動網頁建置</div>
-          <div class="col-span-6 text-sm ink-soft">爆品促銷、名單收集專用高效能網頁，提升廣告轉換率。</div>
+        <h4 class="font-bold text-lg mb-2">一頁式活動網頁建置</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">專為爆品促銷、名單收集設計的高效能一頁式網頁，直擊痛點，提升廣告轉換率。</p>
+      </div>
+
+      <div class="panel p-7 reveal" style="transition-delay:120ms">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-shop"></i></div>
+          <span class="tag-mono">ADVISORY</span>
         </div>
-        <div class="grid grid-cols-12 catalog-row py-5 items-center">
-          <div class="col-span-2 part-tag w-fit">P-006</div>
-          <div class="col-span-4 font-bold flex items-center gap-2"><i class="fa-solid fa-shop blue"></i>全家賣場優化建置</div>
-          <div class="col-span-6 text-sm ink-soft">全通路佈局，從視覺設計到動線優化，提升賣場下單率。</div>
+        <h4 class="font-bold text-lg mb-2">全家賣場優化建置</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">專精於全通路佈局，從視覺設計到動線優化，全方位提升賣場專業度與下單率。</p>
+      </div>
+
+      <div class="panel p-7 reveal">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-comments"></i></div>
+          <span class="tag-mono">TOOL</span>
         </div>
-        <div class="grid grid-cols-12 catalog-row py-5 items-center">
-          <div class="col-span-2 part-tag w-fit">P-007</div>
-          <div class="col-span-4 font-bold flex items-center gap-2"><i class="fa-solid fa-comments blue"></i>多平台 AI 粉絲機器人</div>
-          <div class="col-span-6 text-sm ink-soft">整合 LINE / IG / FB，打造 24 小時不打烊自動回覆機器人。</div>
+        <h4 class="font-bold text-lg mb-2">多平台 AI 粉絲機器人</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">整合 LINE OA、IG、FB 多平台留言與私訊，打造 24 小時不打烊的自動回覆與導購機器人。</p>
+      </div>
+
+      <div class="panel p-7 reveal" style="transition-delay:60ms">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-bullhorn"></i></div>
+          <span class="tag-mono">BUILD</span>
         </div>
-        <div class="grid grid-cols-12 catalog-row py-5 items-center">
-          <div class="col-span-2 part-tag w-fit">P-008</div>
-          <div class="col-span-4 font-bold flex items-center gap-2"><i class="fa-solid fa-bullhorn blue"></i>活動行銷一頁式建置</div>
-          <div class="col-span-6 text-sm ink-soft">招生、講座、促銷活動的高轉換頁面，整合報名與名單蒐集。</div>
+        <h4 class="font-bold text-lg mb-2">活動行銷一頁式建置</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">針對招生、講座、促銷活動打造高轉換一頁式網頁，整合報名表單與名單蒐集。</p>
+      </div>
+
+      <div class="panel p-7 reveal" style="transition-delay:120ms">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-brands fa-google"></i></div>
+          <span class="tag-mono">ADVISORY</span>
         </div>
-        <div class="grid grid-cols-12 py-5 items-center">
-          <div class="col-span-2 part-tag w-fit">P-009</div>
-          <div class="col-span-4 font-bold flex items-center gap-2"><i class="fa-brands fa-google blue"></i>Google 商家檔案 SEO</div>
-          <div class="col-span-6 text-sm ink-soft">強化在地搜尋排名與地圖曝光，帶動到店與來電詢問量。</div>
-        </div>
+        <h4 class="font-bold text-lg mb-2">Google 商家檔案 SEO</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">完整建置與優化 Google 商家檔案，強化在地搜尋排名與地圖曝光，帶動到店與來電量。</p>
       </div>
     </div>
   </div>
 </section>
 
-<div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="divider"></div></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="hair-divider"></div></div>
 
-<!-- 自動化案例：測試報告 -->
+<!-- 自動化系統主打案例 -->
 <section id="automation" class="py-24">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="mb-14 reveal">
-      <div class="font-mono text-xs tracking-[0.2em] blue mb-2">TEST REPORT — 實測報告</div>
-      <h2 class="font-black text-3xl md:text-4xl mb-4">Notion × Claude 智慧預約自動化系統</h2>
-      <p class="ink-soft max-w-2xl">客戶自助填單預約，AI 自動同步 Google 行事曆、自動建立工單。免人工排班、免重複輸入——這套系統，我們自己每天都在用。</p>
+      <div class="eyebrow mb-3">FEATURED SYSTEM</div>
+      <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">Notion × Claude 智慧預約自動化系統</h2>
+      <p style="color:var(--ink-muted)" class="max-w-2xl">客戶自助填單預約，AI 自動同步 Google 行事曆、自動建立工單。免人工排班、免重複輸入——這套系統，我們自己每天都在用。</p>
     </div>
 
-    <div class="grid lg:grid-cols-5 gap-6 mb-12">
-      <div class="lg:col-span-3 certificate p-8 reveal">
-        <span class="part-tag">案例 / 迪特軍EV</span>
-        <h4 class="font-black text-2xl mt-4 mb-4">從「老闆手動排班」到「系統自動接單」</h4>
-        <p class="ink-soft leading-relaxed mb-8 text-sm">迪特軍EV 是一間電動車維修行，過去客戶預約靠電話跟 LINE，老闆得手動把每一筆抄進行事曆、開工單，忙起來常常漏約。導入這套系統後，客戶自己填表單，系統自動把資料寫進工單管理，並在 10 分鐘內同步進 Google 行事曆。</p>
-        <div class="grid grid-cols-3 gap-4 text-center">
-          <div class="sheet p-4"><div class="font-eng text-3xl font-black blue">0</div><div class="text-xs mt-1 ink-soft font-mono">人工抄寫</div></div>
-          <div class="sheet p-4"><div class="font-eng text-3xl font-black blue">10<span class="text-base">min</span></div><div class="text-xs mt-1 ink-soft font-mono">自動同步週期</div></div>
-          <div class="sheet p-4"><div class="font-eng text-3xl font-black blue">24/7</div><div class="text-xs mt-1 ink-soft font-mono">全天候接單</div></div>
+    <div class="grid lg:grid-cols-5 gap-6 mb-10">
+      <div class="lg:col-span-3 panel p-8 reveal">
+        <span class="tag-mono">CASE STUDY / 迪特軍EV</span>
+        <h4 class="font-display font-bold text-2xl mt-4 mb-4">從「老闆手動排班」到「系統自動接單」</h4>
+        <p style="color:var(--ink-muted)" class="leading-relaxed mb-6">迪特軍EV 是一間電動車維修行，過去客戶預約靠電話跟 LINE，老闆得手動把每一筆抄進行事曆、開工單，忙起來常常漏約。導入這套系統後，客戶自己填表單，系統自動把資料寫進工單管理，並在 10 分鐘內同步進 Google 行事曆。</p>
+        <div class="grid grid-cols-3 gap-4 font-mono text-center">
+          <div class="panel p-4" style="background:var(--bg-panel-hi)"><div class="font-num text-xl font-bold gold-text">0</div><div class="text-xs mt-1" style="color:var(--ink-muted)">人工抄寫</div></div>
+          <div class="panel p-4" style="background:var(--bg-panel-hi)"><div class="font-num text-xl font-bold gold-text">10min</div><div class="text-xs mt-1" style="color:var(--ink-muted)">自動同步週期</div></div>
+          <div class="panel p-4" style="background:var(--bg-panel-hi)"><div class="font-num text-xl font-bold gold-text">24/7</div><div class="text-xs mt-1" style="color:var(--ink-muted)">全天候接單</div></div>
         </div>
       </div>
 
-      <div class="lg:col-span-2 certificate p-8 reveal" style="transition-delay:100ms">
-        <span class="part-tag">HOW IT WORKS</span>
-        <div class="mt-6 space-y-5">
-          <div class="flex gap-3"><span class="num-badge shrink-0">01</span><p class="text-sm ink-soft pt-1">客戶點連結，自助填寫姓名、電話、到店時間、車型</p></div>
-          <div class="flex gap-3"><span class="num-badge shrink-0">02</span><p class="text-sm ink-soft pt-1">資料即時寫入 Notion 工單資料庫</p></div>
-          <div class="flex gap-3"><span class="num-badge shrink-0">03</span><p class="text-sm ink-soft pt-1">自動化程式偵測新單，寫入 Google 行事曆</p></div>
-          <div class="flex gap-3"><span class="num-badge shrink-0">04</span><p class="text-sm ink-soft pt-1">老闆打開手機，當天行程一目瞭然</p></div>
+      <div class="lg:col-span-2 panel p-8 reveal" style="transition-delay:100ms">
+        <span class="tag-mono">HOW IT WORKS</span>
+        <div class="mt-5 space-y-4">
+          <div class="flex gap-3 items-start">
+            <div class="node !p-2 mt-1"><span class="font-mono text-xs gold-text">01</span></div>
+            <p class="text-sm pt-1.5" style="color:var(--ink-muted)">客戶點連結，自助填寫姓名、電話、到店時間、車型</p>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="node !p-2 mt-1"><span class="font-mono text-xs gold-text">02</span></div>
+            <p class="text-sm pt-1.5" style="color:var(--ink-muted)">資料即時寫入 Notion 工單資料庫</p>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="node !p-2 mt-1"><span class="font-mono text-xs gold-text">03</span></div>
+            <p class="text-sm pt-1.5" style="color:var(--ink-muted)">自動化程式偵測新單，寫入 Google 行事曆</p>
+          </div>
+          <div class="flex gap-3 items-start">
+            <div class="node !p-2 mt-1"><span class="font-mono text-xs gold-text">04</span></div>
+            <p class="text-sm pt-1.5" style="color:var(--ink-muted)">老闆打開手機，當天行程一目瞭然</p>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- 報價單 -->
+    <!-- 價格分級 -->
     <div class="reveal">
-      <div class="font-mono text-xs tracking-[0.2em] blue mb-6">QUOTATION — 報價單</div>
+      <div class="eyebrow mb-6">PRICING</div>
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="certificate p-8">
-          <div class="font-mono text-xs ink-soft mb-1">TIER-A</div>
-          <h4 class="font-black text-2xl mb-4">基礎版</h4>
-          <p class="text-sm ink-soft mb-6">適合單店、預約制服務業</p>
+        <div class="panel p-8">
+          <h5 class="font-mono text-sm" style="color:var(--ink-muted)">BASIC</h5>
+          <h4 class="font-display font-bold text-2xl mt-2 mb-4">基礎版</h4>
+          <p class="text-sm mb-6" style="color:var(--ink-muted)">適合單店、預約制服務業</p>
           <ul class="space-y-3 text-sm mb-8">
-            <li class="flex gap-2"><i class="fa-solid fa-check blue mt-1"></i>客戶自助預約表單</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check blue mt-1"></i>自動同步 Google 行事曆</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check blue mt-1"></i>Notion 工單自動建檔</li>
+            <li class="flex gap-2"><i class="fa-solid fa-check gold-text mt-1"></i>客戶自助預約表單</li>
+            <li class="flex gap-2"><i class="fa-solid fa-check gold-text mt-1"></i>自動同步 Google 行事曆</li>
+            <li class="flex gap-2"><i class="fa-solid fa-check gold-text mt-1"></i>Notion 工單自動建檔</li>
           </ul>
-          <a href="#contact" class="btn-outline block text-center">洽詢方案</a>
+          <a href="#contact" class="btn-ghost block text-center">洽詢方案</a>
         </div>
-        <div class="certificate p-8" style="border-width:2px; border-color:var(--red);">
-          <div class="font-mono text-xs red mb-1">TIER-B · 推薦</div>
-          <h4 class="font-black text-2xl mb-4">進階版</h4>
-          <p class="text-sm ink-soft mb-6">適合多分店 / 多師傅排班</p>
+        <div class="panel p-8" style="border-color:var(--gold); box-shadow:0 0 40px -12px rgba(201,162,75,.35);">
+          <h5 class="font-mono text-sm gold-text">ADVANCED</h5>
+          <h4 class="font-display font-bold text-2xl mt-2 mb-4">進階版</h4>
+          <p class="text-sm mb-6" style="color:var(--ink-muted)">適合多分店 / 多師傅排班</p>
           <ul class="space-y-3 text-sm mb-8">
-            <li class="flex gap-2"><i class="fa-solid fa-check red mt-1"></i>基礎版所有功能</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check red mt-1"></i>LINE 自動通知客戶</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check red mt-1"></i>多店行事曆分流</li>
+            <li class="flex gap-2"><i class="fa-solid fa-check gold-text mt-1"></i>基礎版所有功能</li>
+            <li class="flex gap-2"><i class="fa-solid fa-check gold-text mt-1"></i>LINE 自動通知客戶</li>
+            <li class="flex gap-2"><i class="fa-solid fa-check gold-text mt-1"></i>多店行事曆分流</li>
           </ul>
-          <a href="#contact" class="stamp !text-sm !py-3 !px-6 block text-center w-fit mx-auto">洽詢方案</a>
+          <a href="#contact" class="btn-primary block text-center">洽詢方案</a>
         </div>
-        <div class="certificate p-8">
-          <div class="font-mono text-xs ink-soft mb-1">TIER-C</div>
-          <h4 class="font-black text-2xl mb-4">企業客製</h4>
-          <p class="text-sm ink-soft mb-6">適合中大型店家 / 連鎖品牌</p>
+        <div class="panel p-8">
+          <h5 class="font-mono text-sm" style="color:var(--ink-muted)">ENTERPRISE</h5>
+          <h4 class="font-display font-bold text-2xl mt-2 mb-4">企業客製</h4>
+          <p class="text-sm mb-6" style="color:var(--ink-muted)">適合中大型店家 / 連鎖品牌</p>
           <ul class="space-y-3 text-sm mb-8">
-            <li class="flex gap-2"><i class="fa-solid fa-check blue mt-1"></i>進階版所有功能</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check blue mt-1"></i>客製欄位與報表儀表板</li>
-            <li class="flex gap-2"><i class="fa-solid fa-check blue mt-1"></i>金流 / CRM 串接</li>
+            <li class="flex gap-2"><i class="fa-solid fa-check gold-text mt-1"></i>進階版所有功能</li>
+            <li class="flex gap-2"><i class="fa-solid fa-check gold-text mt-1"></i>客製欄位與報表儀表板</li>
+            <li class="flex gap-2"><i class="fa-solid fa-check gold-text mt-1"></i>金流 / CRM 串接</li>
           </ul>
-          <a href="#contact" class="btn-outline block text-center">洽詢方案</a>
+          <a href="#contact" class="btn-ghost block text-center">洽詢方案</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="divider"></div></div>
+<div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="hair-divider"></div></div>
 
-<!-- 案例卷宗 -->
+<!-- 實戰工具作品展示 -->
 <section id="portfolio" class="py-24">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="mb-14 reveal">
-      <div class="font-mono text-xs tracking-[0.2em] blue mb-2">CASE FILES — 案例卷宗</div>
-      <h2 class="font-black text-3xl md:text-4xl mb-4">實戰案例分享</h2>
-      <p class="ink-soft max-w-2xl">按類別分類的真實建置紀錄，從官網、活動頁、LINE OA 到微型工具與自動化工作流，展現從需求拆解到落地執行的完整能力。</p>
+      <div class="eyebrow mb-3">MY PORTFOLIO & TOOLS</div>
+      <h2 class="font-display font-bold text-3xl md:text-4xl mb-4">實戰開發：微型工具與自動化系統</h2>
+      <p style="color:var(--ink-muted)" class="max-w-2xl">這些是我為解決實際商務與行政痛點，自主開發的實戰系統，展現從需求拆解、邏輯規劃到徹底落地的技術力。</p>
     </div>
-
-    <!-- 頁籤 -->
-    <div class="flex flex-wrap gap-1 mb-0 relative z-10" id="case-tabs">
-      <button class="folder-tab active" data-cat="website">官網建置</button>
-      <button class="folder-tab" data-cat="landing">一頁式活動頁</button>
-      <button class="folder-tab" data-cat="lineoa">LINE OA 優化</button>
-      <button class="folder-tab" data-cat="tool">微型工具</button>
-      <button class="folder-tab" data-cat="workflow">工作流展示</button>
-    </div>
-
-    <div class="sheet p-6 md:p-8">
-      <div class="grid md:grid-cols-2 gap-5" id="case-grid">
-
-        <!-- 官網建置 -->
-        <div class="case-card flex-col gap-3" data-cat="website">
-          <div class="flex justify-between items-start"><span class="part-tag">SITE-01</span><span class="case-status private">客製案例</span></div>
-          <h4 class="font-bold">金元盛 企業形象官網</h4>
-          <p class="text-sm ink-soft">三大產品線整合的公司形象網站，統一品牌視覺與產品陳列邏輯。</p>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="website">
-          <div class="flex justify-between items-start"><span class="part-tag">SITE-02</span><span class="case-status private">客製案例</span></div>
-          <h4 class="font-bold">民生食品工業 官網</h4>
-          <p class="text-sm ink-soft">企業官網重製，強化產品資訊架構與行動裝置瀏覽體驗。</p>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="website">
-          <div class="flex justify-between items-start"><span class="part-tag">SITE-03</span><span class="case-status private">客製案例</span></div>
-          <h4 class="font-bold">KUAN ART SPACE 官網</h4>
-          <p class="text-sm ink-soft">藝文空間形象網站，視覺調性配合品牌質感重新設計。</p>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="website">
-          <div class="flex justify-between items-start"><span class="part-tag">SITE-04</span><span class="case-status private">客製案例</span></div>
-          <h4 class="font-bold">迪特軍EV 官網暨 CRM 系統</h4>
-          <p class="text-sm ink-soft">含電子簽名、維修意向表單、保固證書自動產出的完整客戶管理系統。</p>
-        </div>
-
-        <!-- 一頁式活動頁建置 -->
-        <div class="case-card flex-col gap-3" data-cat="landing">
-          <div class="flex justify-between items-start"><span class="part-tag">EVT-01</span><span class="case-status private">客製案例</span></div>
-          <h4 class="font-bold">毛五木 MOMORI 生日派對活動頁</h4>
-          <p class="text-sm ink-soft">整合訂單表單、菜單選擇器與 Google Apps Script 後端，一頁完成報名到訂購。</p>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="landing">
-          <div class="flex justify-between items-start"><span class="part-tag">EVT-02</span><span class="case-status public">公開連結</span></div>
-          <h4 class="font-bold">豐華 BNI 來賓邀約網站</h4>
-          <p class="text-sm ink-soft">專屬分會設計的資訊展示頁，有效提升來賓參加意願與專業形象。</p>
-          <a href="https://gervenbuy.github.io/fhwa.guest/" target="_blank" class="btn-outline text-xs w-fit mt-1">查看網站 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a>
-        </div>
-
-        <!-- LINE OA 優化建置 -->
-        <div class="case-card flex-col gap-3" data-cat="lineoa">
-          <div class="flex justify-between items-start"><span class="part-tag">LINE-01</span><span class="case-status private">客製案例</span></div>
-          <h4 class="font-bold">電車男電能車 AI 客服系統</h4>
-          <p class="text-sm ink-soft">完整結構化文件涵蓋產品目錄、推薦邏輯、客訴分級處理與升級觸發機制，讓 AI 客服真正能接單、能判斷。</p>
-        </div>
-
-        <!-- 微型工具建置 -->
-        <div class="case-card flex-col gap-3" data-cat="tool">
-          <div class="flex justify-between items-start"><span class="part-tag">TOOL-01</span><span class="case-status public">公開連結</span></div>
-          <h4 class="font-bold">快速報價系統工具</h4>
-          <p class="text-sm ink-soft">系統化產出專業報價單，簡化文書作業，提升業務開發效率。</p>
-          <a href="https://gervenbuy.github.io/Quote/" target="_blank" class="btn-outline text-xs w-fit mt-1">查看工具 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="tool">
-          <div class="flex justify-between items-start"><span class="part-tag">TOOL-02</span><span class="case-status public">公開連結</span></div>
-          <h4 class="font-bold">專案任務請款系統</h4>
-          <p class="text-sm ink-soft">為專案進度與請款流程量身打造的管理工具，財務對帳更清晰。</p>
-          <a href="https://gervenbuy.github.io/inv/" target="_blank" class="btn-outline text-xs w-fit mt-1">查看工具 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="tool">
-          <div class="flex justify-between items-start"><span class="part-tag">TOOL-03</span><span class="case-status public">公開連結</span></div>
-          <h4 class="font-bold">活動費用計算器</h4>
-          <p class="text-sm ink-soft">專注解決商務活動、聚餐或專案的預算掌控與費用分攤計算。</p>
-          <a href="https://gervenbuy.github.io/expense2/" target="_blank" class="btn-outline text-xs w-fit mt-1">查看工具 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="tool">
-          <div class="flex justify-between items-start"><span class="part-tag">TOOL-04</span><span class="case-status public">公開連結</span></div>
-          <h4 class="font-bold">BNI 來賓 PPT 自動排版神器</h4>
-          <p class="text-sm ink-soft">一鍵自動生成來賓介紹簡報，釋放文書處理時間。</p>
-          <a href="https://gervenbuy.github.io/fh.autoguest/" target="_blank" class="btn-outline text-xs w-fit mt-1">查看工具 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="tool">
-          <div class="flex justify-between items-start"><span class="part-tag">TOOL-05</span><span class="case-status public">公開連結</span></div>
-          <h4 class="font-bold">豐華 BNI 來賓評議表</h4>
-          <p class="text-sm ink-soft">數位化表單系統，快速收集、統整與分析來賓回饋。</p>
-          <a href="https://gervenbuy.github.io/fenghua-form/" target="_blank" class="btn-outline text-xs w-fit mt-1">查看工具 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="tool">
-          <div class="flex justify-between items-start"><span class="part-tag">TOOL-06</span><span class="case-status private">內部工具</span></div>
-          <h4 class="font-bold">html2ppt 簡報生成工具</h4>
-          <p class="text-sm ink-soft">單一 HTML 檔即可生成可播放的專業簡報，含翻頁動畫與列印版面。</p>
-        </div>
-
-        <!-- 工作流展示 -->
-        <div class="case-card flex-col gap-3" data-cat="workflow">
-          <div class="flex justify-between items-start"><span class="part-tag">FLOW-01</span><span class="case-status private">實際運作中</span></div>
-          <h4 class="font-bold">Notion × Claude 智慧預約自動化系統</h4>
-          <p class="text-sm ink-soft">客戶自助填單、AI 自動判讀、Notion 建工單、Google 行事曆自動排程，四步驟全自動串接。</p>
-          <a href="#automation" class="btn-outline text-xs w-fit mt-1">查看完整案例 ↑</a>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="workflow">
-          <div class="flex justify-between items-start"><span class="part-tag">FLOW-02</span><span class="case-status private">客製案例</span></div>
-          <h4 class="font-bold">BNI 簡報自動化系統</h4>
-          <p class="text-sm ink-soft">Google Slides + Apps Script 串接，會員資料一鍵生成介紹簡報，取代人工排版。</p>
-        </div>
-        <div class="case-card flex-col gap-3" data-cat="workflow">
-          <div class="flex justify-between items-start"><span class="part-tag">FLOW-03</span><span class="case-status private">客製案例</span></div>
-          <h4 class="font-bold">LINE Bot 行動秘書</h4>
-          <p class="text-sm ink-soft">串接 Claude API、Google Calendar、Gmail、Tasks，一支 LINE Bot 處理日常行政雜務。</p>
-        </div>
-
-      </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <a href="https://gervenbuy.github.io/Quote/" target="_blank" class="panel p-6 block group reveal">
+        <i class="fa-solid fa-arrow-up-right-from-square float-right" style="color:var(--ink-muted)"></i>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+        <h4 class="font-bold mb-2">快速報價系統工具</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">系統化產出專業報價單，簡化文書作業，提升業務開發效率。</p>
+      </a>
+      <a href="https://gervenbuy.github.io/inv/" target="_blank" class="panel p-6 block group reveal" style="transition-delay:60ms">
+        <i class="fa-solid fa-arrow-up-right-from-square float-right" style="color:var(--ink-muted)"></i>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-money-check-dollar"></i></div>
+        <h4 class="font-bold mb-2">專案任務請款系統</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">為專案進度與請款流程量身打造的管理工具，讓財務對帳更清晰。</p>
+      </a>
+      <a href="https://gervenbuy.github.io/expense2/" target="_blank" class="panel p-6 block group reveal" style="transition-delay:120ms">
+        <i class="fa-solid fa-arrow-up-right-from-square float-right" style="color:var(--ink-muted)"></i>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-calculator"></i></div>
+        <h4 class="font-bold mb-2">活動費用計算器</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">專注解決商務活動、聚餐或專案的預算掌控與費用分攤計算。</p>
+      </a>
+      <a href="https://gervenbuy.github.io/fhwa.guest/" target="_blank" class="panel p-6 block group reveal">
+        <i class="fa-solid fa-arrow-up-right-from-square float-right" style="color:var(--ink-muted)"></i>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-handshake-angle"></i></div>
+        <h4 class="font-bold mb-2">豐華 BNI 來賓邀約網站</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">專屬 BNI 分會設計的資訊展示頁，提升來賓參加意願與專業形象。</p>
+      </a>
+      <a href="https://gervenbuy.github.io/fh.autoguest/" target="_blank" class="panel p-6 block group reveal" style="transition-delay:60ms">
+        <i class="fa-solid fa-arrow-up-right-from-square float-right" style="color:var(--ink-muted)"></i>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <h4 class="font-bold mb-2">BNI 來賓 PPT 自動排版神器</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">一鍵自動生成來賓介紹簡報，釋放文書處理時間。</p>
+      </a>
+      <a href="https://gervenbuy.github.io/fenghua-form/" target="_blank" class="panel p-6 block group reveal" style="transition-delay:120ms">
+        <i class="fa-solid fa-arrow-up-right-from-square float-right" style="color:var(--ink-muted)"></i>
+        <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-clipboard-list"></i></div>
+        <h4 class="font-bold mb-2">豐華 BNI 來賓評議表</h4>
+        <p class="text-sm" style="color:var(--ink-muted)">數位化表單系統，快速收集、統整與分析來賓回饋。</p>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- 課程手冊：反轉頁 -->
-<section id="teaching" class="py-24" style="background:var(--blue-deep); color:var(--paper);">
+<div class="max-w-7xl mx-auto px-6 lg:px-8"><div class="hair-divider"></div></div>
+
+<!-- AI 賦能教學 -->
+<section id="teaching" class="py-24">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-16 items-start">
       <div class="reveal">
-        <div class="font-mono text-xs tracking-[0.2em] mb-3" style="color:#8FB4D3">APPENDIX — 課程手冊</div>
-        <h2 class="font-black text-3xl md:text-4xl mb-6">AI 實戰賦能與企業內訓</h2>
-        <p class="text-lg mb-10" style="color:#B9CBDB">不只幫你建置，更教你如何駕馭。從文本生成、自動化架構到影音動畫視覺設計，全套 AI 工具教學，賦能你的團隊。</p>
+        <div class="eyebrow mb-3">AI EMPOWERMENT</div>
+        <h2 class="font-display font-bold text-3xl md:text-4xl mb-6">AI 實戰賦能與企業內訓</h2>
+        <p style="color:var(--ink-muted)" class="text-lg mb-10">不只幫你建置，更教你如何駕馭。從文本生成、自動化架構到影音動畫視覺設計，全套 AI 工具教學，賦能你的團隊。</p>
       </div>
-      <div class="space-y-4 reveal" style="transition-delay:100ms">
-        <div class="p-6 rounded border" style="border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.04)">
-          <div class="flex gap-4">
-            <span class="font-mono text-xs px-2 py-1 rounded border h-fit" style="border-color:#8FB4D3;color:#8FB4D3">A-01</span>
-            <div><h4 class="font-bold mb-1">AI 文本與邏輯大腦</h4><p class="text-sm" style="color:#9FB2C2">ChatGPT、Claude、Gemini 高階提示詞撰寫與商務實務應用教學。</p></div>
-          </div>
+      <div class="space-y-5 reveal" style="transition-delay:100ms">
+        <div class="panel p-6 flex gap-4">
+          <div class="w-11 h-11 shrink-0 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-message"></i></div>
+          <div><h4 class="font-bold mb-1">AI 文本與邏輯大腦</h4><p class="text-sm" style="color:var(--ink-muted)">ChatGPT、Claude、Gemini 高階提示詞撰寫與商務實務應用教學。</p></div>
         </div>
-        <div class="p-6 rounded border" style="border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.04)">
-          <div class="flex gap-4">
-            <span class="font-mono text-xs px-2 py-1 rounded border h-fit" style="border-color:#8FB4D3;color:#8FB4D3">A-02</span>
-            <div><h4 class="font-bold mb-1">Claude Skills + Connector 自動化架構</h4><p class="text-sm" style="color:#9FB2C2">手把手教你用 Claude Skills、MCP Connector 串接 Notion、Google Calendar、LINE，打造自己的無人化預約 / 客服 / 工單系統。</p></div>
-          </div>
+        <div class="panel p-6 flex gap-4">
+          <div class="w-11 h-11 shrink-0 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-diagram-project"></i></div>
+          <div><h4 class="font-bold mb-1">Claude Skills + Connector 自動化架構</h4><p class="text-sm" style="color:var(--ink-muted)">手把手教你用 Claude Skills、MCP Connector 串接 Notion、Google Calendar、LINE，打造自己的無人化預約 / 客服 / 工單系統。</p></div>
         </div>
-        <div class="p-6 rounded border" style="border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.04)">
-          <div class="flex gap-4">
-            <span class="font-mono text-xs px-2 py-1 rounded border h-fit" style="border-color:#8FB4D3;color:#8FB4D3">A-03</span>
-            <div><h4 class="font-bold mb-1">AI 影音動畫創作</h4><p class="text-sm" style="color:#9FB2C2">KLING（可靈）、Seedance 2.0、即夢，一鍵生成高質感行銷素材與動畫。</p></div>
-          </div>
+        <div class="panel p-6 flex gap-4">
+          <div class="w-11 h-11 shrink-0 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-clapperboard"></i></div>
+          <div><h4 class="font-bold mb-1">AI 影音動畫創作</h4><p class="text-sm" style="color:var(--ink-muted)">KLING（可靈）、Seedance 2.0、即夢，一鍵生成高質感行銷素材與動畫。</p></div>
         </div>
-        <div class="p-6 rounded border" style="border-color:rgba(255,255,255,.18); background:rgba(255,255,255,.04)">
-          <div class="flex gap-4">
-            <span class="font-mono text-xs px-2 py-1 rounded border h-fit" style="border-color:#8FB4D3;color:#8FB4D3">A-04</span>
-            <div><h4 class="font-bold mb-1">AI 音樂與視覺設計</h4><p class="text-sm" style="color:#9FB2C2">Suno 商業音樂創作、Canva 商業設計與高效排版教學。</p></div>
-          </div>
+        <div class="panel p-6 flex gap-4">
+          <div class="w-11 h-11 shrink-0 rounded-lg flex items-center justify-center" style="background:var(--bg-panel-hi); color:var(--gold);"><i class="fa-solid fa-music"></i></div>
+          <div><h4 class="font-bold mb-1">AI 音樂與視覺設計</h4><p class="text-sm" style="color:var(--ink-muted)">Suno 商業音樂創作、Canva 商業設計與高效排版教學。</p></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SEO -->
+<!-- SEO 關鍵字 -->
 <section class="py-10">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center reveal">
     <div class="flex flex-wrap justify-center gap-2">
-      <span class="part-tag">AI數位流程建置</span><span class="part-tag">電商神助手</span><span class="part-tag">企業AI顧問</span>
-      <span class="part-tag">AI企業內訓</span><span class="part-tag">業務自動化工具</span><span class="part-tag">專屬微型系統開發</span>
-      <span class="part-tag">LINE OA官方帳號建置</span><span class="part-tag">電商營運顧問</span><span class="part-tag">ChatGPT商務教學</span>
-      <span class="part-tag">Notion自動化系統建置</span><span class="part-tag">Claude Skills實戰教學</span><span class="part-tag">客戶自助預約系統</span>
-      <span class="part-tag">AI Connector串接開發</span><span class="part-tag">台中企業AI輔導</span><span class="part-tag">在地SEO地圖排名</span>
+      <span class="tag-mono">AI數位流程建置</span><span class="tag-mono">電商神助手</span><span class="tag-mono">企業AI顧問</span>
+      <span class="tag-mono">AI企業內訓</span><span class="tag-mono">業務自動化工具</span><span class="tag-mono">專屬微型系統開發</span>
+      <span class="tag-mono">LINE OA官方帳號建置</span><span class="tag-mono">電商營運顧問</span><span class="tag-mono">ChatGPT商務教學</span>
+      <span class="tag-mono">Notion自動化系統建置</span><span class="tag-mono">Claude Skills實戰教學</span><span class="tag-mono">客戶自助預約系統</span>
+      <span class="tag-mono">AI Connector串接開發</span><span class="tag-mono">台中企業AI輔導</span><span class="tag-mono">在地SEO地圖排名</span>
     </div>
   </div>
 </section>
 
 <!-- Footer -->
-<footer id="contact" class="py-14" style="border-top:1.5px solid var(--ink)">
+<footer id="contact" class="py-16 border-t" style="border-color:var(--hair)">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex flex-col md:flex-row justify-between items-center gap-6">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center font-eng font-black" style="border-color:var(--ink)">神</div>
-        <span class="font-bold text-lg">電商神助手</span>
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,var(--gold-bright),var(--gold));"><i class="fa-solid fa-diagram-project text-[#12100A] text-sm"></i></div>
+        <span class="font-display font-bold text-lg">電商神助手</span>
       </div>
       <div class="flex gap-4">
-        <a href="#" class="w-11 h-11 rounded-full flex items-center justify-center certificate" style="color:var(--ink-soft)"><i class="fa-brands fa-line"></i></a>
-        <a href="#" class="w-11 h-11 rounded-full flex items-center justify-center certificate" style="color:var(--ink-soft)"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" class="w-11 h-11 rounded-full flex items-center justify-center certificate" style="color:var(--ink-soft)"><i class="fa-solid fa-envelope"></i></a>
+        <a href="#" class="w-11 h-11 rounded-full flex items-center justify-center panel" style="color:var(--ink-muted)"><i class="fa-brands fa-line"></i></a>
+        <a href="#" class="w-11 h-11 rounded-full flex items-center justify-center panel" style="color:var(--ink-muted)"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="w-11 h-11 rounded-full flex items-center justify-center panel" style="color:var(--ink-muted)"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
-    <div class="mt-8 text-center md:text-left font-mono text-xs ink-soft flex flex-col md:flex-row justify-between items-center">
+    <div class="mt-8 text-center md:text-left font-mono text-xs flex flex-col md:flex-row justify-between items-center" style="color:var(--ink-muted)">
       <p>&copy; 2026 電商神助手 AI 顧問. All rights reserved.</p>
-      <p class="mt-2 md:mt-0">END OF DOCUMENT · 專屬 BNI 會員引薦網頁</p>
+      <p class="mt-2 md:mt-0">專屬 BNI 會員引薦網頁</p>
     </div>
   </div>
 </footer>
 
 <script>
-function filterCases(cat){
-  document.querySelectorAll('#case-grid .case-card').forEach(card=>{
-    card.classList.toggle('show', card.dataset.cat === cat);
-  });
-}
-document.querySelectorAll('#case-tabs .folder-tab').forEach(tab=>{
-  tab.addEventListener('click', ()=>{
-    document.querySelectorAll('#case-tabs .folder-tab').forEach(t=>t.classList.remove('active'));
-    tab.classList.add('active');
-    filterCases(tab.dataset.cat);
-  });
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
 });
-filterCases('website');
 function reveal(){
   document.querySelectorAll('.reveal').forEach(el=>{
     const top = el.getBoundingClientRect().top;
